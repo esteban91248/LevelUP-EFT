@@ -21,4 +21,4 @@ CREATE TABLE articulo (
     jugadores      INT          NULL,       -- solo juego de mesa
     duracion       INT          NULL,       -- solo juego de mesa
     CONSTRAINT fk_articulo_cliente FOREIGN KEY (rut_cliente) REFERENCES cliente (rut)
-) ENGINE=InnoDB;leveluplevelupmysqlmysqllevelupleveluplevelupcliente
+) ENGINE=InnoDB;
