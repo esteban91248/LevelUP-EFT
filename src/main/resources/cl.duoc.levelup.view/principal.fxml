@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.levelup.controller.PrincipalController"
+      spacing="12" prefWidth="960" prefHeight="560" styleClass="fondo">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="LevelUp — Arriendo de videojuegos y juegos de mesa" styleClass="titulo"/>
+
+    <!-- Indicadores permanentes -->
+    <HBox spacing="12">
+        <VBox styleClass="indicador" HBox.hgrow="ALWAYS">
+            <Label text="Artículos registrados"/>
+            <Label fx:id="lblCantidad" styleClass="indicador-valor"/>
+        </VBox>
+        <VBox styleClass="indicador" HBox.hgrow="ALWAYS">
+            <Label text="Suma de costos de arriendo"/>
+            <Label fx:id="lblTotal" styleClass="indicador-valor"/>
+        </VBox>
+    </HBox>
+
+    <!-- Búsqueda y filtro por tipo -->
+    <HBox spacing="8">
+        <TextField fx:id="txtBuscar" promptText="Buscar por código, RUT o nombre del cliente" HBox.hgrow="ALWAYS"/>
+        <Label text="Tipo"/>
+        <ComboBox fx:id="cbFiltroTipo" prefWidth="150"/>
+    </HBox>
+
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Código" prefWidth="80"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="105"/>
+            <TableColumn fx:id="colTitulo" text="Título" prefWidth="170"/>
+            <TableColumn fx:id="colCliente" text="Cliente" prefWidth="210"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="90"/>
+            <TableColumn fx:id="colCosto" text="Costo arriendo" prefWidth="130"/>
+            <TableColumn fx:id="colGarantia" text="Garantía" prefWidth="90"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="8">
+        <Button text="Nuevo arriendo" styleClass="boton-principal" onAction="#onNuevo"/>
+        <Button text="Editar" onAction="#onEditar"/>
+        <Button text="Eliminar" onAction="#onEliminar"/>
+    </HBox>
+
+    <!-- Área de mensajes -->
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+</VBox>
