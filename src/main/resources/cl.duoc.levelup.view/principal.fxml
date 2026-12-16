@@ -19,7 +19,6 @@
 
     <Label text="LevelUp — Arriendo de videojuegos y juegos de mesa" styleClass="titulo"/>
 
-    <!-- Indicadores permanentes -->
     <HBox spacing="12">
         <VBox styleClass="indicador" HBox.hgrow="ALWAYS">
             <Label text="Artículos registrados"/>
@@ -31,7 +30,6 @@
         </VBox>
     </HBox>
 
-    <!-- Búsqueda y filtro por tipo -->
     <HBox spacing="8">
         <TextField fx:id="txtBuscar" promptText="Buscar por código, RUT o nombre del cliente" HBox.hgrow="ALWAYS"/>
         <Label text="Tipo"/>
@@ -56,6 +54,5 @@
         <Button text="Eliminar" onAction="#onEliminar"/>
     </HBox>
 
-    <!-- Área de mensajes -->
     <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
 </VBox>
